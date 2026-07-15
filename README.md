@@ -43,3 +43,9 @@ MIPS32/
 │
 ├── .gitignore
 └── README.md
+```
+---
+
+## 🌊 Sample Waveform
+
+<img width="1920" height="1080" alt="hazard_triggering" src="https://github.com/user-attachments/assets/1c5e00b9-2644-4802-bb88-06b1aa2433a4" />
