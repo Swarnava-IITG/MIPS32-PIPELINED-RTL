@@ -46,6 +46,37 @@ MIPS32/
 ```
 ---
 
+## 📊 Verification
+
+The testbenches included in the `test_benches/` directory subject the processor to rigorous edge cases:
+1. **Algorithmic Execution (`tb_fibonacci.v`):** Proves the processor can successfully execute loops, and arithmetic continuously to generate the Fibonacci sequence.
+2. **Hazard Triggers (`tb_hazard_verification.v`):** Verifies the control logic by intentionally inducing Load-Use stalls, ALU-to-ALU forwarding, and Branch-flush conditions to ensure pipeline integrity remains intact.
+
+---
+
 ## 🌊 Sample Waveform
 
 <img width="1920" height="1080" alt="hazard_triggering" src="https://github.com/user-attachments/assets/1c5e00b9-2644-4802-bb88-06b1aa2433a4" />
+
+---
+
+## 🚀 Simulation
+
+This core can be simulated using **Icarus Verilog** and visualized with **GTKWave**.
+
+### 1. Compile the RTL and Testbench
+```bash
+iverilog -o mips32_processor rtl/*/*.v rtl/mips32.v test_benches/tb_hazard_verification.v
+```
+
+### 2. Run the Simulation
+```bash
+vvp mips32_processor
+```
+
+### 3. View the Waveforms
+```bash
+gtkwave processor_test.vcd
+```
+
+---
